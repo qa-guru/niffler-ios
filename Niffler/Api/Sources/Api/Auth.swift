@@ -53,6 +53,10 @@ public class Auth: Network {
         HTTPCookieStorage.shared.removeCookies(since: removeDate)
     }
     
+    public static func saveAuth(_ token: String) {
+        userDefaults.set(token, forKey: "UserAuthToken")
+    }
+    
     init(
         challenge: String? = nil
     ) {
