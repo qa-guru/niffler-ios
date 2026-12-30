@@ -13,21 +13,27 @@ final class RegistrationTests: BaseTest {
 
     func test_CreateNewAccount() {
         loginPage.tapCreateNewAccountLink()
-        registrationPage.verifyRegistrationScreenAppeared()
-        registrationPage.fillRegistrationForm(
-            login: "vanya\(Int.random(in: 100000...999999))",
-            password: "12345"
-        )
-        registrationPage.tapSignUpButton()
+
+        registrationPage
+            .verifyRegistrationScreenAppeared()
+            .fillRegistrationForm(
+                login: "vanya\(Int.random(in: 100000...999999))",
+                password: "12345"
+            )
+            .tapSignUpButton()
+
         congratulationsAlert.verifyCongratulationsModal()
     }
 
     func test_LoginAndPasswordTransferToRegistration() {
-        loginPage.enterCredentials(login: "stage", password: "12345")
-        loginPage.tapCreateNewAccountLink()
-        registrationPage.verifyRegistrationScreenAppeared()
-        registrationPage.verifyLoginTransferred("stage")
-        registrationPage.togglePasswordVisibility()
-        registrationPage.verifyPasswordTransferred("12345")
+        loginPage
+            .enterCredentials(login: "stage", password: "12345")
+            .tapCreateNewAccountLink()
+
+        registrationPage
+            .verifyRegistrationScreenAppeared()
+            .verifyLoginTransferred("stage")
+            .togglePasswordVisibility()
+            .verifyPasswordTransferred("12345")
     }
 }

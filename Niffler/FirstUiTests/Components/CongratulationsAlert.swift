@@ -10,7 +10,8 @@ import XCTest
 class CongratulationsAlert: BasePage {
     // MARK: Actions
 
-    func tapLoginButtonInCongratulationsModal(file: StaticString = #filePath, line: UInt = #line) {
+    @discardableResult
+    func tapLoginButtonInCongratulationsModal(file: StaticString = #filePath, line: UInt = #line) -> Self {
         let loginButton = app.alerts["Congratulations!"].buttons["Log in"]
 
         XCTAssertTrue(
@@ -20,15 +21,18 @@ class CongratulationsAlert: BasePage {
         )
 
         loginButton.tap()
+        return self
     }
 
     // MARK: Assertions
 
-    func verifyCongratulationsModal(file: StaticString = #filePath, line: UInt = #line) {
+    @discardableResult
+    func verifyCongratulationsModal(file: StaticString = #filePath, line: UInt = #line) -> Self {
         XCTAssertTrue(
             app.alerts["Congratulations!"].waitForExistence(timeout: 5),
             "Модальное окно «Congratulations!» не появилось",
             file: file, line: line
         )
+        return self
     }
 }

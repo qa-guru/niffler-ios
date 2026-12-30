@@ -11,7 +11,8 @@ class ProfilePage: BasePage {
     
     // MARK: Input
     
-    func fillProfileForm(name: String, surname: String) {
+    @discardableResult
+    func fillProfileForm(name: String, surname: String) -> Self {
         XCTContext.runActivity(named: "Ввод имени «\(name)» и фамилии «\(surname)» в профиле") { _ in
             app.textFields.element(matching: NSPredicate(format: "placeholderValue == 'Name'")).tap()
             app.textFields.element(matching: NSPredicate(format: "placeholderValue == 'Name'")).typeText(name)
@@ -19,31 +20,40 @@ class ProfilePage: BasePage {
             app.textFields.element(matching: NSPredicate(format: "placeholderValue == 'Surname'")).tap()
             app.textFields.element(matching: NSPredicate(format: "placeholderValue == 'Surname'")).typeText(surname + "\n")
         }
+        return self
     }
     
     // MARK: Actions
     
-    func tapProfileButton() {
+    @discardableResult
+    func tapProfileButton() -> Self {
         XCTContext.runActivity(named: "Нажатие на кнопку «Profile» в меню") { _ in
             app.buttons["Profile"].tap()
         }
+        return self
     }
     
-    func selectCurrency(_ currency: String) {
+    @discardableResult
+    func selectCurrency(_ currency: String) -> Self {
         XCTContext.runActivity(named: "Выбор валюты «\(currency)»") { _ in
             app.segmentedControls.buttons[currency].tap()
         }
+        return self
     }
     
-    func tapSubmitButton() {
+    @discardableResult
+    func tapSubmitButton() -> Self {
         XCTContext.runActivity(named: "Нажатие на кнопку «Submit»") { _ in
             app.buttons["Submit"].tap()
         }
+        return self
     }
     
-    func selectCategory(_ category: String) {
+    @discardableResult
+    func selectCategory(_ category: String) -> Self {
         XCTContext.runActivity(named: "Выбор категории «\(category)»") { _ in
             app.collectionViews.cells.staticTexts[category].tap()
         }
+        return self
     }
 }

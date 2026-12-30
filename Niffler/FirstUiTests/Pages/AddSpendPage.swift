@@ -10,35 +10,45 @@ import XCTest
 class AddSpendPage: BasePage {
     // MARK: Input
 
-    func enterSpendAmount(_ amount: String) {
+    @discardableResult
+    func enterSpendAmount(_ amount: String) -> Self {
         XCTContext.runActivity(named: "Добавить название трате") { _ in
             app.textFields["amountField"].typeText(amount)
         }
+        return self
     }
 
-    func enterSpendDescription(_ description: String) {
+    @discardableResult
+    func enterSpendDescription(_ description: String) -> Self {
         XCTContext.runActivity(named: "Добавить название трате") { _ in
             app.textFields["descriptionField"].typeText(description)
         }
+        return self
     }
 
     // MARK: Actions
 
-    func tapDescriptionField() {
+    @discardableResult
+    func tapDescriptionField() -> Self {
         XCTContext.runActivity(named: "Нажать на поле «Описание»") { _ in
             app.textFields["descriptionField"].tap()
         }
+        return self
     }
 
-    func tapSelectCategoryButton() {
+    @discardableResult
+    func tapSelectCategoryButton() -> Self {
         XCTContext.runActivity(named: "Нажатие на кнопку «Выбор категории»") { _ in
             app.buttons["Select category"].tap()
         }
+        return self
     }
 
-    func tapSaveSpendButton() {
+    @discardableResult
+    func tapSaveSpendButton() -> Self {
         XCTContext.runActivity(named: "Добавление новой траты") { _ in
             app.toolbars.buttons["Add"].tap()
         }
+        return self
     }
 }

@@ -10,23 +10,28 @@ import XCTest
 class SpendListPage: BasePage {
     // MARK: Actions
 
-    func tapAddSpendButton() {
+    @discardableResult
+    func tapAddSpendButton() -> Self {
         XCTContext.runActivity(named: "Нажатие на кнопку «Добавить трату»") { _ in
             app.buttons["addSpendButton"].tap()
         }
+        return self
     }
 
     // MARK: Assertions
 
-    func verifyZeroSpendTotal(file: StaticString = #filePath, line: UInt = #line) {
+    @discardableResult
+    func verifyZeroSpendTotal(file: StaticString = #filePath, line: UInt = #line) -> Self {
         XCTAssertTrue(
             app.staticTexts["0 ₽"].waitForExistence(timeout: 5),
             "Сумма «0 ₽» не появилась",
             file: file, line: line
         )
+        return self
     }
 
-    func verifyAtLeastOneSpendIsVisible(file: StaticString = #filePath, line: UInt = #line) {
+    @discardableResult
+    func verifyAtLeastOneSpendIsVisible(file: StaticString = #filePath, line: UInt = #line) -> Self {
         XCTContext.runActivity(named: "Проверка, что на экране расходов отображается не менее 1 траты") { _ in
             XCTAssertTrue(
                 app.scrollViews.switches.firstMatch.waitForExistence(timeout: 40),
@@ -39,15 +44,17 @@ class SpendListPage: BasePage {
                 file: file, line: line
             )
         }
+        return self
     }
 
+    @discardableResult
     func verifySpend(
         amount: String,
         category: String,
         description: String,
         file: StaticString = #filePath,
         line: UInt = #line
-    ) {
+    ) -> Self {
         let spend = app.otherElements
             .matching(identifier: "spendsList")
             .containing(.staticText, identifier: description)
@@ -68,5 +75,6 @@ class SpendListPage: BasePage {
             "Неверная категория",
             file: file, line: line
         )
+        return self
     }
 }

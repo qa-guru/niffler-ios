@@ -25,6 +25,12 @@ class BaseTest: XCTestCase {
         launchAppWithoutLogin()
     }
     
+    override func tearDown() {
+        app?.terminate()
+        app = nil
+        super.tearDown()
+    }
+    
     // MARK: - App Launch
 
     func launchAppWithoutLogin() {

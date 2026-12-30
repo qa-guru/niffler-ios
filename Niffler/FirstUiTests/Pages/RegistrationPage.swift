@@ -10,7 +10,8 @@ import XCTest
 class RegistrationPage: BasePage {
     // MARK: Input
 
-    func fillRegistrationForm(login: String, password: String) {
+    @discardableResult
+    func fillRegistrationForm(login: String, password: String) -> Self {
         XCTContext.runActivity(named: "Ввод логина «\(login)» и пароля «\(password)» с подтверждением при регистрации") { _ in
             app.textFields.matching(identifier: "userNameTextField").element(boundBy: 0).tap()
             app.textFields.matching(identifier: "userNameTextField").element(boundBy: 0).typeText(login)
@@ -21,25 +22,31 @@ class RegistrationPage: BasePage {
             app.secureTextFields["confirmPasswordTextField"].tap()
             app.secureTextFields["confirmPasswordTextField"].typeText(password + "\n")
         }
+        return self
     }
 
     // MARK: Actions
 
-    func togglePasswordVisibility() {
+    @discardableResult
+    func togglePasswordVisibility() -> Self {
         XCTContext.runActivity(named: "Переключение видимости пароля") { _ in
             app.buttons.matching(identifier: "passwordTextField").element(boundBy: 1).tap()
         }
+        return self
     }
 
-    func tapSignUpButton() {
+    @discardableResult
+    func tapSignUpButton() -> Self {
         XCTContext.runActivity(named: "Нажатие на кнопку «Sign Up»") { _ in
             app.buttons["Sign Up"].tap()
         }
+        return self
     }
 
     // MARK: Assertions
 
-    func verifyRegistrationScreenAppeared(file: StaticString = #filePath, line: UInt = #line) {
+    @discardableResult
+    func verifyRegistrationScreenAppeared(file: StaticString = #filePath, line: UInt = #line) -> Self {
         XCTContext.runActivity(named: "Проверка появления экрана регистрации") { _ in
             XCTAssertTrue(
                 app.staticTexts["Sign Up"].waitForExistence(timeout: 4),
@@ -47,9 +54,11 @@ class RegistrationPage: BasePage {
                 file: file, line: line
             )
         }
+        return self
     }
 
-    func verifyLoginTransferred(_ login: String, file: StaticString = #filePath, line: UInt = #line) {
+    @discardableResult
+    func verifyLoginTransferred(_ login: String, file: StaticString = #filePath, line: UInt = #line) -> Self {
         XCTContext.runActivity(named: "Проверка переноса логина «\(login)» в форму регистрации") { _ in
             XCTAssertEqual(
                 app.textFields.matching(identifier: "userNameTextField").element(boundBy: 0).value as? String, login,
@@ -57,9 +66,11 @@ class RegistrationPage: BasePage {
                 file: file, line: line
             )
         }
+        return self
     }
 
-    func verifyPasswordTransferred(_ password: String, file: StaticString = #filePath, line: UInt = #line) {
+    @discardableResult
+    func verifyPasswordTransferred(_ password: String, file: StaticString = #filePath, line: UInt = #line) -> Self {
         XCTContext.runActivity(named: "Проверка переноса пароля «\(password)» в форму регистрации") { _ in
             XCTAssertEqual(
                 app.textFields["passwordTextField"].value as? String, password,
@@ -67,5 +78,6 @@ class RegistrationPage: BasePage {
                 file: file, line: line
             )
         }
+        return self
     }
 }

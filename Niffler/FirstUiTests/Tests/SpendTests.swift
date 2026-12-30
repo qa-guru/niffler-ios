@@ -16,11 +16,16 @@ final class SpendTests: BaseTest {
         let userPassword = "12345"
 
         loginPage.tapCreateNewAccountLink()
-        registrationPage.verifyRegistrationScreenAppeared()
-        registrationPage.fillRegistrationForm(login: userLogin, password: userPassword)
-        registrationPage.tapSignUpButton()
-        congratulationsAlert.verifyCongratulationsModal()
-        congratulationsAlert.tapLoginButtonInCongratulationsModal()
+
+        registrationPage
+            .verifyRegistrationScreenAppeared()
+            .fillRegistrationForm(login: userLogin, password: userPassword)
+            .tapSignUpButton()
+
+        congratulationsAlert
+            .verifyCongratulationsModal()
+            .tapLoginButtonInCongratulationsModal()
+
         loginPage.tapLoginButton()
 
         spendListPage.verifyZeroSpendTotal()
@@ -34,21 +39,32 @@ final class SpendTests: BaseTest {
         let category = "Нейронки"
 
         loginPage.tapCreateNewAccountLink()
-        registrationPage.verifyRegistrationScreenAppeared()
-        registrationPage.fillRegistrationForm(login: userLogin, password: userPassword)
-        registrationPage.tapSignUpButton()
-        congratulationsAlert.verifyCongratulationsModal()
-        congratulationsAlert.tapLoginButtonInCongratulationsModal()
-        loginPage.tapLoginButton()
-        spendListPage.verifyZeroSpendTotal()
 
-        spendListPage.tapAddSpendButton()
-        addSpendPage.enterSpendAmount(amount)
-        addSpendPage.tapDescriptionField()
-        addSpendPage.enterSpendDescription(description)
-        addSpendPage.tapSelectCategoryButton()
-        categorySelectionPage.typeNewCategoryName(category)
-        categorySelectionPage.tapAddCategoryButton()
+        registrationPage
+            .verifyRegistrationScreenAppeared()
+            .fillRegistrationForm(login: userLogin, password: userPassword)
+            .tapSignUpButton()
+
+        congratulationsAlert
+            .verifyCongratulationsModal()
+            .tapLoginButtonInCongratulationsModal()
+
+        loginPage.tapLoginButton()
+
+        spendListPage
+            .verifyZeroSpendTotal()
+            .tapAddSpendButton()
+
+        addSpendPage
+            .enterSpendAmount(amount)
+            .tapDescriptionField()
+            .enterSpendDescription(description)
+            .tapSelectCategoryButton()
+
+        categorySelectionPage
+            .typeNewCategoryName(category)
+            .tapAddCategoryButton()
+
         addSpendPage.tapSaveSpendButton()
 
         spendListPage.verifySpend(
@@ -63,16 +79,22 @@ final class SpendTests: BaseTest {
         let description = "GPT Astra 6.3 \(UUID().uuidString)"
         let category = "Покупки-test"
 
-        loginPage.enterCredentials(login: "stage", password: "12345")
-        loginPage.tapLoginButton()
-        spendListPage.verifyAtLeastOneSpendIsVisible()
+        loginPage
+            .enterCredentials(login: "stage", password: "12345")
+            .tapLoginButton()
 
-        spendListPage.tapAddSpendButton()
-        addSpendPage.enterSpendAmount(amount)
-        addSpendPage.tapDescriptionField()
-        addSpendPage.enterSpendDescription(description)
-        addSpendPage.tapSelectCategoryButton()
+        spendListPage
+            .verifyAtLeastOneSpendIsVisible()
+            .tapAddSpendButton()
+
+        addSpendPage
+            .enterSpendAmount(amount)
+            .tapDescriptionField()
+            .enterSpendDescription(description)
+            .tapSelectCategoryButton()
+
         categorySelectionPage.selectCategory(category)
+
         addSpendPage.tapSaveSpendButton()
 
         spendListPage.verifySpend(
